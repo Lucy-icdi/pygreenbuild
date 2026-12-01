@@ -24,6 +24,10 @@ dependencies = [
     "typer>=0.12.0",
     "typing-extensions>=4.9.0",
     "pymysql>=1.2.0",
+    "google-api-python-client>=2.100.0",
+    "google-auth>=2.23.0",
+    "google-auth-oauthlib>=1.1.0",
+    "google-auth-httplib2>=0.2.0",
 ]
 
 keywords = [
@@ -37,6 +41,9 @@ keywords = [
 mcp = [
     "mcp>=1.6.0,<2",  # FastMCP；2.x 已更名為 MCPServer
     "pydantic>=2.0.0",
+]
+plot = [
+    "matplotlib>=3.8.0",
 ]
 
 [project.scripts]
@@ -54,6 +61,7 @@ dev = [
     "ipython>=8.20.0",
     "ipykernel>=6.31.0",
     "spyder-kernels>=3.0,<4",
+    "matplotlib>=3.8.0",
 ]
 
 [project.urls]

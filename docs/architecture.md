@@ -29,7 +29,7 @@ ingestion → parsers → transform → load
 對接外部資料來源，將原始資料拉進系統。
 
 - **weather_crawler**：氣象爬蟲（CODIS、Cookie、CWA 測站、GreenBIM／ICDI API）
-- **email**：郵件來源讀取
+- **email**：郵件來源讀取（`download_gmail_one_attachments`、`download_gmail_all_attachments`，見 [email-reader.md](email-reader.md)）
 - **ems_db**：廠區或 EMS 資料庫讀取（`fill_sql_table_na`：查表並填補孤立 NA，見 [fill-table-na.md](fill-table-na.md)）
 
 原則：此層以取得資料為主；`fill_sql_table_na` 為讀取後的輕量填補，DataFrame 版見 transform。
@@ -62,14 +62,15 @@ ingestion → parsers → transform → load
 
 ### metrics（成效計算層）
 
-承接已標準化的運轉資料，依領域公式計算成效與 KPI。不負責抓取、解析、欄位對應或寫檔。
+承接已標準化的運轉資料，依領域公式計算成效與 KPI。原則上不負責抓取與格式解析；`ashrae14_2002_table`／`ashrae14_2002_model` 為 M&V 流程例外，可讀寫試算檔。
 
 | 模組 | Class | 用途 |
 |------|-------|------|
 | `chiller_usrt.py` | `calculatorUSRT` | 冷房需求 USRT（含融冰、區域泵） |
 | `chiller_performance.py` | `ChillerPerformance` / `ChillerKPI`（`from pygreenbuild import ChillerKPI`） | COP、EER、耗電率 |
+| `ashrae_g14_chiller.py` | `ashrae14_2002_table`、`ashrae14_2002_model` | ASHRAE G-14 2002 表 1 試算與 A0／A1／A2 迴歸 |
 
-詳見 [冷房需求 USRT](chiller-usrt.md)、[冰水主機成效](chiller-performance.md)。
+詳見 [冷房需求 USRT](chiller-usrt.md)、[冰水主機成效](chiller-performance.md)、[冰水主機 M&V（G-14 2002）](ashrae-g14-chiller.md)。
 
 ## 目錄對照（摘要）
 
@@ -85,7 +86,8 @@ src/pygreenbuild/
 ├─ load/               # 輸出層
 └─ metrics/            # 成效計算層
    ├─ chiller_usrt.py
-   └─ chiller_performance.py
+   ├─ chiller_performance.py
+   └─ ashrae_g14_chiller.py
 ```
 
 > 後續還規劃 `features`、`models`、`config`、`utils`、`scripts/`、`data/` 等。完整目標目錄樹、狀態標記與落地順序見 [專案資料夾規劃](folder-structure.md)。

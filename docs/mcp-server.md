@@ -11,7 +11,7 @@ src/pygreenbuild/mcp/
 └─ tools/              # 依領域註冊 @mcp.tool()，直接呼叫核心函式
 ```
 
-統一入口為 [`src/pygreenbuild/mcp/server.py`](../src/pygreenbuild/mcp/server.py)，所有 tools 透過單一 `FastMCP("pygreenbuild")` 實例註冊。
+統一入口為 [`src/pygreenbuild/mcp/server.py`](https://github.com/Lucy-icdi/pygreenbuild/blob/main/src/pygreenbuild/mcp/server.py)，所有 tools 透過單一 `FastMCP("pygreenbuild")` 實例註冊。
 
 ## 安裝
 
@@ -258,7 +258,7 @@ python scripts/run_mcp_server.py
 
 ## 回傳格式
 
-序列化由 [`src/pygreenbuild/mcp/serialization.py`](../src/pygreenbuild/mcp/serialization.py) 處理。所有 tools 回傳統一 dict：
+序列化由 [`src/pygreenbuild/mcp/serialization.py`](https://github.com/Lucy-icdi/pygreenbuild/blob/main/src/pygreenbuild/mcp/serialization.py) 處理。所有 tools 回傳統一 dict：
 
 ```python
 {"success": True, "message": "ok", "result": ...}

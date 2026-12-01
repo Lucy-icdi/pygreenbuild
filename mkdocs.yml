@@ -1,0 +1,47 @@
+site_name: pygreenbuild 使用手冊
+site_url: https://lucy-icdi.github.io/pygreenbuild/
+repo_url: https://github.com/Lucy-icdi/pygreenbuild
+repo_name: Lucy-icdi/pygreenbuild
+
+theme:
+  name: material
+  language: zh-TW
+  palette:
+    primary: teal
+    accent: teal
+  features:
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+
+plugins:
+  - search:
+      lang: [zh, en]
+
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+exclude_docs: |
+  .obsidian/
+
+nav:
+  - 開始使用: index.md
+  - 資料擷取:
+      - Gmail 附件下載: email-reader.md
+      - 天氣觀測: weather-crawler.md
+      - 鄉鎮天氣預報: cwa-township-forecast.md
+  - 資料處理:
+      - JSON 轉 DataFrame: json-to-dataframe.md
+      - 時間欄位轉換: transform-time.md
+      - 時間缺口補齊: fill-time-gaps.md
+      - 孤立 NA 填補: fill-table-na.md
+  - 舒適度與能源成效:
+      - PMV／PPD 熱舒適度: pmv.md
+      - 冷房需求 USRT: chiller-usrt.md
+      - 冰水主機成效: chiller-performance.md
+      - 冰水主機 M&V: ashrae-g14-chiller.md
+  - MCP Server: mcp-server.md
+  - 專案架構:
+      - 架構概覽: architecture.md
+      - 專案資料夾規劃: folder-structure.md

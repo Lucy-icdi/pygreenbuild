@@ -229,3 +229,7 @@ __marimo__/
 
 # Obsidian
 docs/.obsidian/
+
+# Unpublished Gmail OAuth JSON（本機憑證，禁止公開）
+/.secrets/
+*.token.json

@@ -61,6 +61,7 @@ src/pygreenbuild/
 ├─ metrics/                           # （既有）成效／KPI 計算層
 │   ├─ chiller_usrt.py
 │   ├─ chiller_performance.py
+│   ├─ ashrae_g14_chiller.py          # （既有）ASHRAE G-14 2002 表 1／迴歸
 │   └─ __init__.py
 │
 ├─ mcp/                               # （既有）MCP Server
@@ -120,7 +121,7 @@ data/                                 # （規劃）本機資料工作區（通�
 | 子目錄 | 狀態 | 說明 |
 |--------|------|------|
 | `weather_crawler/` | 既有 | CODIS、Cookie、CWA 測站、CWA 鄉鎮預報、GreenBIM／ICDI API |
-| `email/` | 既有 | 郵件讀取 |
+| `email/` | 既有 | 郵件讀取（`download_gmail_one_attachments`、`download_gmail_all_attachments`） |
 | `ems_db/` | 既有 | 廠區或 EMS 資料庫讀取（檔名 `factory_db.py`） |
 
 ### `src/pygreenbuild/parsers/`
@@ -137,7 +138,7 @@ data/                                 # （規劃）本機資料工作區（通�
 
 ### `src/pygreenbuild/metrics/`
 
-依領域公式計算設備／系統成效與 KPI（如 USRT、COP）。與 ETL 解耦，詳見 [架構概覽](architecture.md)。
+依領域公式計算設備／系統成效與 KPI（如 USRT、COP、ASHRAE G-14 2002 表 1）。與 ETL 解耦，詳見 [架構概覽](architecture.md)。
 
 ### `src/pygreenbuild/features/`、`models/`
 
